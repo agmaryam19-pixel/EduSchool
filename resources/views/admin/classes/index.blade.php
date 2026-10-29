@@ -1,0 +1,63 @@
+@extends('layouts.admin')
+
+@section('page-title', 'Classes')
+@section('page-description', 'Gestion scolaire EduSchool.')
+
+@section('content')
+<main class="mx-auto min-h-screen max-w-7xl px-4 py-8 sm:px-7 lg:px-10 lg:py-12">
+    <header class="mb-8 flex flex-wrap items-end justify-between gap-5">
+        <div>
+            <p class="mb-2 text-xs font-bold uppercase tracking-[.2em] text-[#2e8c84]">Administration scolaire</p>
+            <h1 class="font-['Cormorant_Garamond'] text-4xl font-semibold leading-none text-[#122f47] sm:text-5xl">Classes</h1>
+            <p class="mt-3 text-sm text-[#788492]">Gestion des classes et des élèves inscrits</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+            <a href="{{ route('admin.dashboard') }}" class="inline-flex min-h-11 items-center rounded-md border border-[#cbd2d5] bg-white px-4 text-xs font-bold uppercase tracking-wider text-[#456175] transition hover:border-[#2e8c84] hover:text-[#2e8c84]">Tableau de bord</a>
+            <a href="{{ route('admin.classes.create') }}" class="inline-flex min-h-11 items-center rounded-md bg-[#d9b36c] px-5 text-xs font-bold uppercase tracking-wider text-[#1b3143] transition hover:bg-[#e4c281]">+ Ajouter une classe</a>
+        </div>
+    </header>
+
+    @if (session('success'))
+        <div role="status" class="mb-5 border border-[#bcd9d3] border-l-4 border-l-[#2e8c84] bg-white px-5 py-4 text-sm text-[#276f68]">{{ session('success') }}</div>
+    @endif
+    @if (session('error'))
+        <div role="alert" class="mb-5 border border-[#ead4d0] border-l-4 border-l-[#b85c55] bg-white px-5 py-4 text-sm text-[#9c4540]">{{ session('error') }}</div>
+    @endif
+
+    <section class="overflow-hidden rounded-xl border border-[#e7e6e1] bg-white shadow-[0_18px_45px_#1b334610]" aria-label="Liste des classes">
+        <div class="border-b border-[#e7e6e1] p-5 sm:p-6">
+            <h2 class="font-['Cormorant_Garamond'] text-2xl font-semibold text-[#122f47]">Liste des classes</h2>
+            <p class="mt-1 text-xs text-[#788492]">Les effectifs sont calculés à partir des élèves associés à chaque classe.</p>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full min-w-[850px] border-collapse text-left">
+                <thead class="bg-[#f6f1e7] text-[11px] uppercase tracking-wider text-[#788492]"><tr>
+                    <th class="px-5 py-4 font-bold">Nom de la classe</th><th class="px-5 py-4 font-bold">Niveau</th><th class="px-5 py-4 font-bold">Salle</th><th class="px-5 py-4 font-bold">Année scolaire</th><th class="px-5 py-4 font-bold">Élèves inscrits</th><th class="px-5 py-4 font-bold">Actions</th>
+                </tr></thead>
+                <tbody class="divide-y divide-[#efeee9] text-sm">
+                    @forelse ($classes as $classe)
+                        <tr class="transition hover:bg-[#fcfbf8]">
+                            <td class="px-5 py-5 font-semibold text-[#122f47]">{{ $classe->nom }}</td>
+                            <td class="px-5 py-5">{{ $classe->niveau }}</td>
+                            <td class="px-5 py-5">{{ $classe->salle }}</td>
+                            <td class="px-5 py-5">{{ $classe->annee_scolaire }}</td>
+                            <td class="px-5 py-5"><span class="rounded-full bg-[#eaf5f3] px-3 py-1.5 text-xs font-semibold text-[#276f68]">{{ $classe->eleves_count }}</span></td>
+                            <td class="px-5 py-5"><div class="flex items-center gap-2">
+                                <a href="{{ route('admin.classes.show', $classe->id) }}" class="rounded-md border border-[#dfe5e8] px-3 py-2 text-xs font-semibold text-[#456175] transition hover:border-[#2e8c84] hover:text-[#2e8c84]">Voir</a>
+                                <a href="{{ route('admin.classes.edit', $classe->id) }}" class="rounded-md border border-[#bcd9d3] bg-[#f5faf9] px-3 py-2 text-xs font-semibold text-[#276f68] transition hover:bg-[#eaf5f3]">Modifier</a>
+                                <form method="POST" action="{{ route('admin.classes.destroy', $classe->id) }}" onsubmit="return confirm('Voulez-vous vraiment supprimer cette classe ?')">
+                                    @csrf @method('DELETE')
+                                    <button type="submit" class="rounded-md border border-[#ead4d0] px-3 py-2 text-xs font-semibold text-[#a95750] transition hover:bg-[#b85c55] hover:text-white">Supprimer</button>
+                                </form>
+                            </div></td>
+                        </tr>
+                    @empty
+                        <tr><td colspan="6" class="px-5 py-12 text-center text-sm text-[#788492]">Aucune classe enregistrée pour le moment.</td></tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+        <footer class="border-t border-[#e7e6e1] bg-[#fbfaf7] px-5 py-4 text-xs text-[#788492] sm:px-6">{{ $classes->count() }} classe(s) enregistrée(s) · EduSchool</footer>
+    </section>
+</main>
+@endsection

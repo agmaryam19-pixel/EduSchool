@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" role="img" aria-labelledby="title desc">
+  <title id="title">Illustration d'une école</title>
+  <desc id="desc">Bâtiment scolaire entouré d'arbres, avec des livres au premier plan.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e7d4a7"/>
+      <stop offset="1" stop-color="#9bc9be"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4c9a8e"/>
+      <stop offset="1" stop-color="#276d68"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="480" fill="#17384d"/>
+  <circle cx="745" cy="108" r="58" fill="#e8c77f" opacity=".9"/>
+  <path d="M0 305c135-70 220-42 342 4 130 49 224 44 348-15 108-51 188-51 270-13v199H0Z" fill="#284e5c"/>
+  <path d="M0 366c148-59 259-34 390 15 152 57 294 44 420-9 57-24 108-32 150-28v136H0Z" fill="url(#ground)"/>
+  <g opacity=".9" fill="#5d9d8d">
+    <circle cx="170" cy="234" r="49"/><circle cx="214" cy="214" r="56"/><circle cx="258" cy="238" r="43"/>
+    <circle cx="763" cy="239" r="50"/><circle cx="807" cy="216" r="59"/><circle cx="853" cy="243" r="43"/>
+  </g>
+  <g fill="#8b6846">
+    <path d="M202 245h20v92h-20z"/><path d="M797 245h20v92h-20z"/>
+  </g>
+  <g>
+    <path d="M329 204 480 119l151 85v163H329z" fill="#f2e5ca"/>
+    <path d="m302 208 178-105 178 105-13 22-165-97-165 97z" fill="#d8b46f"/>
+    <path d="M450 269h60v98h-60z" fill="#2e8c84"/>
+    <circle cx="496" cy="317" r="3" fill="#f6f1e7"/>
+    <g fill="#2f5265" stroke="#d9b36c" stroke-width="5">
+      <path d="M356 235h48v50h-48z"/><path d="M423 235h48v50h-48z"/><path d="M489 235h48v50h-48z"/><path d="M556 235h48v50h-48z"/>
+    </g>
+    <g fill="#e6c786"><path d="M376 235v50"/><path d="M443 235v50"/><path d="M509 235v50"/><path d="M576 235v50"/></g>
+    <path d="M463 131h34v44h-34z" fill="#2e8c84"/>
+    <path d="M480 98v34" stroke="#d9b36c" stroke-width="6"/>
+    <path d="M480 98h41l-10 14h-31z" fill="#d9b36c"/>
+  </g>
+  <g transform="translate(647 340)">
+    <path d="M0 44c34-18 72-18 106 0v55C72 81 34 81 0 99z" fill="#f6f1e7"/>
+    <path d="M106 44c34-18 72-18 106 0v55c-34-18-72-18-106 0z" fill="#fffaf0"/>
+    <path d="M106 44v55" stroke="#d9b36c" stroke-width="4"/>
+    <path d="M6 57c27-11 56-11 87 1M6 70c27-11 56-11 87 1M124 58c27-11 56-11 82 1M124 71c27-11 56-11 82 1" fill="none" stroke="#9aafad" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <path d="M0 447c145-15 245 18 365 19 170 1 272-35 424-21 65 6 120 17 171 35H0z" fill="#d9b36c" opacity=".78"/>
+</svg>
