@@ -7,31 +7,42 @@ use Illuminate\Http\Request;
 
 class AdminContactMessageController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
+        if ($request->expectsJson()) {
+            return response()->json([
+                'count' => ContactMessage::whereNull('read_at')->count(),
+            ]);
+        }
+
         $messages = ContactMessage::latest()->paginate(15);
 
         return view('admin.messages.index', compact('messages'));
     }
 
     public function show($id)
-{
-    $contactMessage = ContactMessage::findOrFail($id);
+    {
+        $contactMessage = ContactMessage::findOrFail($id);
 
-    $statuts = ContactMessage::STATUTS;
+        if ($contactMessage->read_at === null) {
+            $contactMessage->read_at = now();
+            $contactMessage->save();
+        }
 
-    $emailReplyUrl = 'mailto:' . $contactMessage->email
-        . '?subject=' . rawurlencode('Re: ' . $contactMessage->sujet);
+        $statuts = ContactMessage::STATUTS;
 
-    $whatsappUrl = null;
+        $emailReplyUrl = 'mailto:' . $contactMessage->email
+            . '?subject=' . rawurlencode('Re: ' . $contactMessage->sujet);
 
-    return view('admin.messages.show', compact(
-        'contactMessage',
-        'statuts',
-        'emailReplyUrl',
-        'whatsappUrl'
-    ));
-}
+        $whatsappUrl = null;
+
+        return view('admin.messages.show', compact(
+            'contactMessage',
+            'statuts',
+            'emailReplyUrl',
+            'whatsappUrl'
+        ));
+    }
 
     public function updateStatut(Request $request, $id)
     {

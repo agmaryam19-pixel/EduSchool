@@ -53,6 +53,26 @@ class AdminContactMessageTest extends TestCase
             ->assertSee($message->message);
     }
 
+    public function test_reading_a_message_decreases_unread_count_without_deleting_it()
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+        $messages = collect(range(1, 4))->map(function () {
+            return $this->creerMessage();
+        });
+
+        $this->actingAs($admin)
+            ->get(route('admin.messages.show', $messages->first()->id))
+            ->assertOk();
+
+        $this->assertDatabaseCount('contact_messages', 4);
+        $this->assertNotNull($messages->first()->fresh()->read_at);
+
+        $this->actingAs($admin)
+            ->getJson(route('admin.messages.index'))
+            ->assertOk()
+            ->assertJson(['count' => 3]);
+    }
+
     public function test_admin_can_update_message_status()
     {
         $admin = User::factory()->create(['role' => 'admin']);

@@ -90,7 +90,7 @@ class AdminDashboardController extends Controller
     $nombreAbsences = Absence::count();
     $nombreSeances = EmploiDuTemps::count();
 
-    $messagesNonLus = \App\Models\ContactMessage::count();
+    $messagesNonLus = \App\Models\ContactMessage::whereNull('read_at')->count();
 
     $absencesDuJour = Absence::with(['eleve', 'matiere'])
         ->whereDate('date_absence', today())
@@ -145,4 +145,3 @@ class AdminDashboardController extends Controller
 }
 }    
    
-

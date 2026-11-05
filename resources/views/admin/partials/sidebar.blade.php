@@ -1,4 +1,4 @@
-@php($messagesNonLus = \App\Models\ContactMessage::count())
+@php($messagesNonLus = \App\Models\ContactMessage::whereNull('read_at')->count())
 <aside class="border-b border-[#e7e6e1] bg-white lg:fixed lg:inset-y-0 lg:left-0 lg:z-20 lg:flex lg:w-72 lg:flex-col lg:border-b-0 lg:border-r">
         <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3 border-b border-[#edf0f2] px-5 py-5 lg:px-6">
             <span class="grid h-11 w-11 place-items-center rounded-xl bg-[#2e8c84] text-white">
@@ -21,7 +21,7 @@
         </nav>
 
         <div class="border-t border-[#edf0f2] px-4 py-3 lg:mt-auto lg:py-4">
-            <span class="flex min-h-10 items-center gap-3 px-3 text-sm text-[#526575]" aria-disabled="true">Paramètres <small class="ml-auto rounded bg-[#f6f1e7] px-1.5 py-1 text-[9px] font-semibold text-[#806326]">À venir</small></span>
+            <span class="flex min-h-10 items-center gap-3 px-3 text-sm text-[#526575]" aria-disabled="true"> <small class="ml-auto rounded bg-[#f6f1e7] px-1.5 py-1 text-[9px] font-semibold text-[#806326]"></small></span>
             <form class="mt-1" method="POST" action="{{ route('logout') }}">
                 @csrf
                 <button class="flex min-h-11 w-full items-center gap-3 rounded-lg px-3 text-left text-sm font-semibold text-[#40566b] transition hover:bg-[#fff4f2] hover:text-[#9c4540] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#2e8c84]" type="submit">Déconnexion</button>
