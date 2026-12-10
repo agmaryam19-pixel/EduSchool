@@ -120,6 +120,7 @@
             color: #fff;
             background: var(--school-navy);
         }
+        .home-header--fixed { position: fixed; }
         .home-header--login .school-logo,
         .home-header--login nav a { color: #fff; }
         .home-site.login-site { overflow: visible; }

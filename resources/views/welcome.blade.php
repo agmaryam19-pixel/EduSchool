@@ -133,6 +133,102 @@
             animation: none !important;
         }
     }
+
+    .home-site:not(.login-site) main :is(p, a, button, small, label, input, textarea, select, li, span, strong):not(.home-typewriter-line),
+    .home-site:not(.login-site) .public-footer :is(p, a, small, span):not(.home-typewriter-line) {
+        font-size: max(14px, 1em);
+    }
+
+    .home-site:not(.login-site) .home-header--fixed nav a::after { display: none; }
+
+    .home-site:not(.login-site) .school-hero-copy h1 { font-size: 79px; }
+    .home-site:not(.login-site) .school-welcome h2,
+    .home-site:not(.login-site) .school-news h2 { font-size: 46px; }
+    .home-site:not(.login-site) .school-why h2 { font-size: 51px; }
+    .home-site:not(.login-site) #contact-title { font-size: 40px; }
+    .home-site:not(.login-site) .school-pillar h3 { font-size: 22px; }
+    .home-site:not(.login-site) .school-event h3 { font-size: 18px; }
+    .home-site:not(.login-site) .footer-column h2 { font-size: 21px; }
+    .home-site:not(.login-site) .experience-badge strong { font-size: 42px; }
+    .home-site:not(.login-site) .school-stats strong { font-size: 44px; }
+    .home-site:not(.login-site) .school-stats strong small { font-size: 22px; }
+    .home-site:not(.login-site) .school-event-date strong { font-size: 28px; }
+    .home-header__toggle { display: none; }
+
+    @media (max-width: 900px) {
+        .home-site:not(.login-site) .school-hero-copy h1 { font-size: 66px; }
+    }
+
+    @media (max-width: 700px) {
+        .home-site:not(.login-site) .school-hero-copy h1 { font-size: 53px; }
+        .home-site:not(.login-site) .school-welcome h2,
+        .home-site:not(.login-site) .school-why h2,
+        .home-site:not(.login-site) .school-news h2 { font-size: 39px; }
+
+        .home-site:not(.login-site) .school-hero-copy > .home-typewriter {
+            font-size: 14px;
+            letter-spacing: 0;
+        }
+
+        .home-site:not(.login-site) .home-header--fixed {
+            height: 76px;
+            min-height: 76px;
+            flex-wrap: nowrap;
+            padding: 8px 16px;
+        }
+
+        .home-site:not(.login-site) .home-header--fixed .home-header__toggle {
+            display: grid;
+            width: 40px;
+            height: 40px;
+            flex: none;
+            place-items: center;
+            padding: 0;
+            border: 1px solid #ffffff8c;
+            border-radius: 6px;
+            color: #fff;
+            background: transparent;
+        }
+
+        .home-site:not(.login-site) .home-header--fixed .home-header__toggle:focus-visible {
+            outline: 2px solid var(--school-gold);
+            outline-offset: 3px;
+        }
+
+        .home-site:not(.login-site) .home-header--fixed nav {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            left: 0;
+            display: none;
+            flex-direction: column;
+            align-items: stretch;
+            justify-content: flex-start;
+            gap: 0;
+            padding: 8px 16px 14px;
+            overflow: visible;
+            background: var(--school-navy);
+            box-shadow: 0 14px 22px #0c223f30;
+        }
+
+        .home-site:not(.login-site) .home-header--fixed nav.is-open { display: flex; }
+        .home-site:not(.login-site) .home-header--fixed nav a {
+            flex: none;
+            padding: 12px 8px;
+            font-size: 14px;
+            letter-spacing: .4px;
+            text-align: left;
+        }
+
+        .home-site:not(.login-site) .home-header--fixed .header-tools {
+            order: initial;
+            margin-left: 0;
+        }
+    }
+
+    @media (min-width: 640px) {
+        .home-site:not(.login-site) #contact-title { font-size: 53px; }
+    }
 </style>
 @endpush
 
@@ -156,7 +252,46 @@
             const site = document.querySelector('.home-site:not(.login-site)');
             const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-            if (!site || reduceMotion || !('IntersectionObserver' in window)) {
+            if (!site) {
+                return;
+            }
+
+            const menuButton = site.querySelector('.home-header__toggle');
+            const primaryNavigation = site.querySelector('#home-primary-navigation');
+            if (menuButton && primaryNavigation) {
+                const closeMenu = () => {
+                    menuButton.setAttribute('aria-expanded', 'false');
+                    menuButton.setAttribute('aria-label', 'Ouvrir le menu');
+                    primaryNavigation.classList.remove('is-open');
+                };
+
+                menuButton.addEventListener('click', () => {
+                    const isExpanded = menuButton.getAttribute('aria-expanded') === 'true';
+                    menuButton.setAttribute('aria-expanded', String(!isExpanded));
+                    menuButton.setAttribute('aria-label', isExpanded ? 'Ouvrir le menu' : 'Fermer le menu');
+                    primaryNavigation.classList.toggle('is-open', !isExpanded);
+                });
+
+                primaryNavigation.addEventListener('click', (event) => {
+                    if (event.target.closest('a')) {
+                        closeMenu();
+                    }
+                });
+
+                document.addEventListener('keydown', (event) => {
+                    if (event.key === 'Escape') {
+                        closeMenu();
+                    }
+                });
+
+                window.addEventListener('resize', () => {
+                    if (window.innerWidth > 700) {
+                        closeMenu();
+                    }
+                });
+            }
+
+            if (reduceMotion || !('IntersectionObserver' in window)) {
                 return;
             }
 
@@ -172,11 +307,45 @@
             const typewriter = site.querySelector('.school-hero-copy > span');
             if (typewriter) {
                 const text = typewriter.textContent.trim();
+                const measureTypewriter = () => {
+                    const styles = window.getComputedStyle(typewriter);
+                    const measurement = document.createElement('span');
+                    measurement.textContent = text;
+                    measurement.setAttribute('aria-hidden', 'true');
+                    Object.assign(measurement.style, {
+                        position: 'absolute',
+                        display: 'inline-block',
+                        width: 'max-content',
+                        visibility: 'hidden',
+                        whiteSpace: 'nowrap',
+                        fontFamily: styles.fontFamily,
+                        fontSize: styles.fontSize,
+                        fontWeight: styles.fontWeight,
+                        fontStyle: styles.fontStyle,
+                        letterSpacing: styles.letterSpacing,
+                        textTransform: styles.textTransform,
+                    });
+                    site.appendChild(measurement);
+                    const width = measurement.getBoundingClientRect().width;
+                    measurement.remove();
+                    typewriter.style.setProperty('--typing-width', `${width}px`);
+                };
+
                 typewriter.setAttribute('aria-label', text);
-                typewriter.style.setProperty('--typing-width', `${typewriter.getBoundingClientRect().width}px`);
+                typewriter.classList.add('home-typewriter');
+                measureTypewriter();
                 typewriter.style.setProperty('--typing-characters', text.length);
                 typewriter.style.setProperty('--typing-duration', `${text.length * 55}ms`);
-                typewriter.classList.add('home-typewriter');
+
+                let typewriterResizeTimer;
+                window.addEventListener('resize', () => {
+                    window.clearTimeout(typewriterResizeTimer);
+                    typewriterResizeTimer = window.setTimeout(measureTypewriter, 100);
+                }, { passive: true });
+
+                if (document.fonts && document.fonts.ready) {
+                    document.fonts.ready.then(measureTypewriter);
+                }
             }
 
             const pageHeadings = site.querySelectorAll('.home-header .school-logo strong, main h1, main h2');

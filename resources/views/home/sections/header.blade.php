@@ -1,16 +1,22 @@
-    <header class="home-header flex items-center justify-between{{ request()->routeIs('login') ? ' home-header--login' : '' }}">
+    <header class="home-header flex items-center justify-between{{ request()->routeIs('login') || request()->is('/') ? ' home-header--login' : '' }}{{ request()->is('/') ? ' home-header--fixed' : '' }}">
         <a class="school-logo" href="{{ url('/#accueil') }}" aria-label="EduSchool, accueil">
             <strong>EduSchool</strong>
             <small>École publique</small>
         </a>
 
-        <nav aria-label="Navigation principale">
+        <nav id="home-primary-navigation" aria-label="Navigation principale">
             <a href="{{ url('/#accueil') }}" @if (request()->is('/')) aria-current="page" @endif>Accueil</a>
             <a href="{{ url('/#apropos') }}">À propos</a>
             <a href="{{ url('/#formations') }}">Nos formations</a>
             <a href="{{ url('/#actualites') }}">Actualités</a>
-           <a href="{{ url('/#contact') }}" @if (request()->is('/')) aria-current="page" @endif>Contact</a>
+           <a href="{{ url('/#contact') }}">Contact</a>
         </nav>
+
+        @if (request()->is('/'))
+            <button class="home-header__toggle" type="button" aria-expanded="false" aria-controls="home-primary-navigation" aria-label="Ouvrir le menu">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </button>
+        @endif
 
         <div class="header-tools flex items-center">
             <a class="school-login" href="{{ route('login') }}">Connexion

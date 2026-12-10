@@ -46,7 +46,9 @@ Route::post('/contact', [ContactMessageController::class, 'store'])
     ->name('contact.store');
 
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
-Route::post('/login', [AuthController::class, 'login'])->name('login.authenticate');
+Route::post('/login', [AuthController::class, 'login'])
+    ->middleware('throttle:5,1')
+    ->name('login.authenticate');
 Route::get('/password/reset/{token}', [PasswordSetupController::class, 'show'])->name('password.reset');
 Route::post('/password/reset', [PasswordSetupController::class, 'update'])->name('password.update');
 Route::post('/logout', [AuthController::class, 'logout'])
